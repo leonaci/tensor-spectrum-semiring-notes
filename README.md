@@ -1,6 +1,7 @@
 # A Semiring-Theoretic and Sheaf-Theoretic Dictionary for Euclidean and Arithmetic Tensor Geometry
 
-**Informal Expository & Open-Problem Note** · December 2026 · License: [CC0 1.0 Public Domain](./LICENSE) · [LaTeX source (`note.tex`)](./note.tex)
+**Informal Expository & Open-Problem Note** · December 2026 · License: [CC0 1.0 Public Domain](./LICENSE)  
+📄 **[Read / Download Typeset PDF (`note.pdf`)](./note.pdf)** · [Direct Raw PDF](https://raw.githubusercontent.com/leonaci/tensor-spectrum-semiring-notes/main/note.pdf) · [LaTeX Source (`note.tex`)](./note.tex)
 
 **Primary Target Manuscripts:**
 1. **[EGT]** OpenAI, *Euclidean geometry in the asymptotic spectrum of tensors* (November 24, 2026), `openai/math` Family 379.
