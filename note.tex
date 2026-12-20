@@ -1,0 +1,148 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\ifdefined\pdfinfoomitdate
+  \pdfinfoomitdate=1
+  \pdftrailerid{}
+  \pdfsuppressptexinfo=-1
+\fi
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdfauthor={},
+  pdftitle={A Semiring-Theoretic and Sheaf-Theoretic Dictionary for Euclidean and Arithmetic Tensor Geometry},
+  pdfsubject={Asymptotic spectrum of tensors, preordered semirings, presheaves, Arakelov geometry},
+  pdfcreator={},
+  pdfproducer={}
+]{hyperref}
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+\theoremstyle{definition}
+\newtheorem{question}{Question}
+
+\newcommand{\Spec}{\mathbf{Spec}}
+\newcommand{\Price}{\mathcal{P}\mathrm{rice}}
+\newcommand{\OrdSR}{\mathbf{OrdSR}}
+\newcommand{\OrdMon}{\mathbf{OrdMon}}
+\newcommand{\FinSet}{\mathbf{FinSet}}
+\newcommand{\CompHaus}{\mathbf{CompHaus}}
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\CAT}{\mathrm{CAT}(0)}
+
+\title[Semiring and Sheaf Dictionary for Tensor Geometry]{A Semiring-Theoretic and Sheaf-Theoretic Dictionary\\for Euclidean and Arithmetic Tensor Geometry}
+\author{Informal Expository Note (CC0 1.0 Public Domain)}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+The recent OpenAI manuscripts \emph{Euclidean geometry in the asymptotic spectrum of tensors} (Nov 2026) and \emph{Arithmetic tensor geometry} (Dec 2026) develop metric-calibrated tensor price systems and two-error modular comparisons in an algebraic-complexity vocabulary. In this informal note we record a concise structural dictionary translating their algebraic core into: (1) real algebraic geometry of preordered $\mathbb{N}$-semirings (\emph{Vergleichsstellens\"atze}) and Viro/Maslov dequantized semiring valuations; (2) presheaf descent of compact Hausdorff character fibers over categories of finite metric configurations; and (3) degree-$0$ entanglement-capacity analogues of Arakelov intersection inequalities over number fields. We conclude with four concrete open questions for specialists. Dedicated to the public domain under CC0~1.0.
+\end{abstract}
+
+\maketitle
+
+\section{Local Fiber Structure: $\mathbb{N}$-Semialgebras and Maslov Dequantization}
+
+Fix a ground field $k$ and a finite set of sites $S$. Finite-dimensional $k$-tensors indexed by $S$, modulo mutual local linear restriction ($X \sim Y \iff X \le Y \text{ and } Y \le X$), form a commutative semiring $(\mathcal{T}(S), \oplus, \otimes)$ with a compatible semiring preorder $\le$ \cite[\S2.1]{EGT}.
+
+\subsection{$\mathbb{N}$-Semialgebra Characters, Non-Convexity, and Singleton Collapse}
+The unique unital semiring morphism $\iota_S : \mathbb{N} \to \mathcal{T}(S)$ maps $r \in \mathbb{N}$ to the rank-$r$ diagonal tensor $\Delta_S(r) = \sum_{j=1}^r \bigotimes_{s \in S} e_j$, inducing $\mathbb{N} \to \mathrm{End}_{\oplus}(\mathcal{T}(S))$ via $X \mapsto \Delta_S(r) \otimes X \cong X^{\oplus r}$.
+
+\begin{itemize}[leftmargin=*,itemsep=.4ex]
+\item \textbf{Non-degenerate fibers ($|S| \ge 2$).} Any nontrivial bipartite flattening rank $\mathcal{T}(S) \to \mathbb{N}$ splits $\iota_S$, so $\iota_S$ is injective. Strassen's asymptotic spectrum
+\[
+  \Spec(\mathcal{T}(S)) := \mathrm{Hom}_{\OrdSR}\bigl(\mathcal{T}(S), \mathbb{R}_{\ge 0}\bigr)
+\]
+is the Gelfand-type character space of monotone $\mathbb{N}$-semialgebra homomorphisms, compact Hausdorff in the pointwise topology since $F_S(T) \in [0, R(T)]$.
+\item \textbf{Extreme-boundary topology (non-convexity).} Unlike operator-algebraic state spaces, $\Spec(\mathcal{T}(S))$ is \emph{not} convex: linear mixtures break multiplicativity $F(X\otimes Y)=F(X)F(Y)$, and geometric means break $\oplus$-additivity \cite[\S1.1]{EGT}. In the proof of Strict Spectral Comparison \cite[Lemma~2.2]{EGT}, passing to the localized rational Grothendieck algebra $A = S_{\neq 0}^{-1} K_0(\mathcal{T}(S)) \otimes_{\mathbb{Z}} \mathbb{Q}$ with restriction cone $P$ produces a compact convex state space of normalized $P$-positive $\mathbb{Q}$-linear functionals, and $\Spec(\mathcal{T}(S))$ is its \emph{extreme boundary} (Krivine--Kadison--Dubois separation; cf.\ Fritz's \emph{Vergleichsstellens\"atze} \cite{Fri21,Fri23}). Nevertheless, $\Spec(\mathcal{T}(S))$ is connected via nonlinear interpolation \cite{VZ26}.
+\item \textbf{Singleton Boolean degeneration ($|S| = 1$).} When $|S|=1$, every nonzero vector is mutually restrictable to $\Delta_{\{s\}}(1)$, so $\mathcal{T}(\{s\}) \cong \mathbb{B} = (\{0,1\}, \lor, \land)$. Although $\mathrm{Hom}(\mathbb{B}, \mathbb{R}_{\ge 0}) = \emptyset$, logarithmic prices extend across $|S|=1$ via the tropical $\hbar \to 0^+$ limit below.
+\end{itemize}
+
+\subsection{Prices as Viro/Maslov Dequantized Semiring Homomorphisms}
+For $\hbar > 0$, define Viro's dequantized (Maslov) semiring \cite{Vir01}
+\[
+  \mathbb{R}_{\hbar} := \bigl(\mathbb{R} \cup \{-\infty\},\, \oplus_{\hbar},\, +,\, \le\bigr), \qquad a \oplus_{\hbar} b := \hbar \log_2\!\bigl(2^{a/\hbar} + 2^{b/\hbar}\bigr),
+\]
+converging as $\hbar \to 0^+$ to the tropical semiring $\mathbb{T}\mathbb{R} = (\mathbb{R} \cup \{-\infty\}, \max, +, \le)$. Scaling $H_S(T) := \delta(S)\log_2 F_S(T)$ with $\delta(S) > 0$ identifies $\Spec(\mathcal{T}(S))$ with $\{H_S \in \mathrm{Hom}_{\OrdSR}(\mathcal{T}(S), \mathbb{R}_{\delta(S)}) \mid H_S(\Delta_S(2)) = \delta(S)\}$. Since an ordinary sum $\sum_{i=1}^m T_i$ is a local restriction of $\bigoplus_{i=1}^m T_i$, one immediately obtains \cite[eq.~(2.3)]{EGT}:
+\[
+  H_S\!\left(\sum_{i=1}^m T_i\right) \le \delta(S)\log_2\!\left(\sum_{i=1}^m 2^{H_S(T_i)/\delta(S)}\right) \le \max_{1 \le i \le m} H_S(T_i) + \delta(S)\log_2 m.
+\]
+As $\mathrm{diam}(S) \to 0$, $\delta(S) \to 0^+$ sends $\mathbb{R}_{\delta(S)} \to \mathbb{T}\mathbb{R}$, where $\mathbb{B} \hookrightarrow \mathbb{T}\mathbb{R}$ ($0 \mapsto -\infty, 1 \mapsto 0$) recovers $H_{\{s\}}(T) = 0$ for $T \neq 0$. On Euclidean flats, the fiber deformation parameter $\hbar(S) = \delta(S)$ is forced to equal the normalized convex-hull mean width $W(S) = \sqrt{2\pi}\,\mathbb{E}\max_{s \in S}\langle g, s\rangle$ \cite[Theorem~5.3]{EGT}.
+
+\section{Global Structure: Configuration Functors and Presheaf Descent}
+
+\subsection{Monoidal Pushforward vs.\ Fiberwise Addition}
+Any map of finite sets $f : I \to S$ induces $f_* : \mathcal{T}(I) \to \mathcal{T}(S)$ by grouping local spaces via $\otimes$ along surjections (coincident sites) and padding unused sites with $1_{S \setminus f(I)}$ along injections, defining a covariant functor $\mathcal{T} : \FinSet \to \OrdMon_0$ into preordered commutative monoids with absorbing zero. Crucially, for proper inclusions $i : I \hookrightarrow S$, $i_*$ does \emph{not} preserve $\oplus$:
+\[
+  i_*(U \oplus_I V) = (U \oplus_I V) \otimes 1_{S \setminus I} \;\neq\; (U \otimes 1_{S \setminus I}) \oplus_S (V \otimes 1_{S \setminus I}).
+\]
+For a metric space $(M, d)$, let $\mathcal{C}_M := \mathrm{Fin}_{>0}(M)$ be the poset category of finite subsets of positive diameter under inclusion. A compatible price system on $(M, d)$ is a natural transformation $H : \mathcal{T}|_{\mathcal{C}_M} \Rightarrow \Delta_{(\mathbb{R} \cup \{-\infty\}, +, \le)}$ (equivalently, a morphism $\varinjlim_{S \in \mathcal{C}_M} \mathcal{T}(S) \to \mathbb{R} \cup \{-\infty\}$) that is grouping-invariant, restricts on each fiber $S$ to a Maslov semiring morphism $\mathcal{T}(S) \to \mathbb{R}_{\delta(S)}$, and satisfies $H_{\{u,v\}}(E_{uv}(2)) = d(u,v)$.
+
+\subsection{The Price Presheaf $\Price_M$ and Global Sections}
+The asymptotic binomial argument of \cite[\S2.2]{EGT} shows that if $F_S \in \Spec(\mathcal{T}(S))$ and $I \subseteq S$ has $e := \log_2 F_S(\Delta_I(2)\otimes 1_{S\setminus I}) > 0$, then $(F_S \circ i_{I,S,*})^{1/e} \in \Spec(\mathcal{T}(I))$; thus pullback $H_S \mapsto H_S \circ i_{I,S,*}$ shifts the Maslov parameter cleanly from $\delta(S)$ to $\delta(I) = e\,\delta(S)$. Setting
+\[
+  \Price_M(S) := \Bigl\{\, H_S = \delta(S)\log_2 F_S \;\Big|\; F_S \in \Spec(\mathcal{T}(S)),\ \delta(S)>0,\ H_S(E_{uv}(2)) = d(u,v)\ (\forall u \neq v \in S) \,\Bigr\}
+\]
+yields a presheaf of compact Hausdorff spaces $\Price_M : \mathcal{C}_M^{\mathrm{op}} \to \CompHaus$. Realizing $(M, d)$ as a spectral space is equivalent to the non-emptiness of global sections:
+\[
+  \Gamma(\mathcal{C}_M, \Price_M) = \varprojlim_{S \in \mathcal{C}_M} \Price_M(S) \;\neq\; \emptyset.
+\]
+Restricting any $H \in \Gamma(\mathcal{C}_M, \Price_M)$ to binary diagonals $\{\Delta_S(2)\}$ defines a metric \emph{diversity} $(M, \delta)$ in the sense of Bryant and Tupper \cite{BT12}.
+
+\subsection{Curvature Obstructions and $\mathrm{Isom}(\mathcal{K})$-Equivariance}
+Geodesic convexity \cite[Theorem~3.1, Proposition~3.3]{EGT} and the free-fermion \emph{Shifted Crossing Identity} \cite[Theorem~4.1]{EGT} imply that $\Gamma(\mathcal{C}_M, \Price_M) \neq \emptyset$ forces a geodesic space $(M, d)$ to be $\CAT$ \cite[Theorem~4.3]{EGT}; positive curvature (e.g.\ $S^2$) obstructs global sections on $4$-point configurations. Conversely, \cite[Theorem~1.2]{EGT} proves $\Gamma(\mathcal{C}_{\mathbb{R}^d}, \Price_{\mathbb{R}^d}) \neq \emptyset$ for all $d \ge 1$ by contradiction from $(k+1)$-cube exclusion, and \cite[Theorem~6.1]{EGT} uses Gaussian projections and subnet compactness to construct an $\mathrm{Isom}(\mathcal{K})$-equivariant global section over the category $\mathbf{FinHilb}_{\mathrm{iso}}$ of finite subsets of a real Hilbert space $\mathcal{K}$ and isometric embeddings, making $x \mapsto H(T; x)$ a translation-invariant convex seminorm satisfying $H(T; Lx) \le \|L\|\,H(T; x)$.
+
+\section{Arithmetic Tensor Geometry as a Semiring Arakelov Analogue}
+
+In \cite{ATG}, modular comparison $X \preceq_{\mathrm{M}} Y$ on $\mathcal{T}_{\mathbb{Q}}(S)$ \cite[Definition~5.1]{ATG} quotients simultaneously by $2$-adically small integral errors $(G_n)_i \in 2^{cn}\mathbb{Z}$ ($v=2$) and Archimedean small errors $|(L_n)_i|_\infty \le 2^{-cn}$ ($v=\infty$), cutting out a closed subspectrum $\Spec_{\mathrm{M}}(\mathcal{T}_{\mathbb{Q}}(S)) \subseteq \Spec(\mathcal{T}_{\mathbb{Q}}(S))$ \cite[Lemmas~5.2--5.3]{ATG} over which Euclidean global sections survive \cite[Theorem~5.8]{ATG} and the planar upper envelope $\mathcal{P} = \sup_{H \in \Gamma} H$ satisfies the quantitative Two-Error Bound \cite[Theorems~1.1 and~8.1]{ATG}.
+
+For a number field $K/\mathbb{Q}$, applying an adelically chosen multiplier $\xi \in K^\times$ \cite[Lemma~16.3]{ATG} and the entrywise trace $\mathrm{Tr}_{K/\mathbb{Q}}(\xi T^{\otimes t})$ maps conjugate sums into $2^q$-divisible integral tensors. Whereas classical height bounds break whenever one Galois conjugate has huge norm, $\mathcal{P}$ is homogeneous of degree~$0$ (invariant under nonzero scalars and invertible local maps), measuring multi-party wiring capacity rather than entry amplitude. Coupling uniform polynomial certificates \cite[Definition~16.1]{ATG} across Archimedean and finite places \cite[Theorems~16.4 and~16.7]{ATG} against the rigid mean-width lower bound $w(X)$ thus acts as a degree-$0$ Arakelov-type intersection inequality on tensor semirings.
+
+\section{Open Questions}
+
+\begin{question}[Descent obstructions on $\CAT$ spaces]
+Is $\Gamma(\mathcal{C}_M, \Price_M) \neq \emptyset$ for hyperbolic spaces $\mathbb{H}^d$ and general $\CAT$ cube complexes? Conversely, do there exist complete $\CAT$ spaces---such as Haettel--Kielak--Schwer orthoscheme complexes isometrically embedding the matrix-rank metric $\sqrt{\mathrm{rank}(A-B)}$ on $\mathrm{Mat}_\mu(\mathbb{F}_2)$, or Hadamard spaces with non-Hilbertian Mendel--Naor nonlinear spectral gaps---where $\Gamma(\mathcal{C}_M, \Price_M) = \emptyset$, and can the lifting obstruction along $\Price_M(S') \to \Price_M(S)$ be described cohomologically?
+\end{question}
+
+\begin{question}[Functoriality on $\mathbf{Met}_1$ and Kan extensions]
+Does there exist a global section (or upper envelope $\overline{H} = \sup_{H \in \Gamma} H$) monotone under arbitrary nonlinear $1$-Lipschitz maps between subsets of Hilbert spaces? Do left/right Kan extensions along $\mathbf{FinHilb}_{\mathrm{iso}} \hookrightarrow \mathbf{FinMet}_1$ yield sharp distortion bounds on general metric spaces?
+\end{question}
+
+\begin{question}[Semiring schemes and $\mathbb{F}_1$ / Arakelov geometry]
+Can the coupling between fiberwise real semiring spectra $\Spec(\mathcal{T}(S))$ (landing in the Maslov bundle $\{\mathbb{R}_{\delta(S)}\}$ with $\mathbb{B} \hookrightarrow \mathbb{T}\mathbb{R}$ singleton degeneration), base-space convex diversity geometry, and two-error arithmetic quotients be axiomatized via semiring schemes \cite{BJ25,Lor26} or Connes--Consani's $\Gamma$-ring Arakelov geometry on $\overline{\mathrm{Spec}\,\mathbb{Z}}$ \cite{CC21}?
+\end{question}
+
+\begin{question}[Characterization of the rigidity subsemiring]
+Every $H \in \Gamma(\mathcal{C}_{\mathbb{R}^d}, \Price_{\mathbb{R}^d})$ agrees not only on products of diagonals $\bigotimes_\nu \Delta_{I_\nu}(q_\nu)$ \cite[Theorem~5.3]{EGT}, but also on abelian code tensors \cite[Appendix~A, Theorem~A.1]{ATG} and scored exterior powers \cite[Appendix~B, Theorem~B.1]{ATG}. Can the rigidity subsemiring $\mathcal{T}_{\mathrm{rigid}}(S) = \{T \in \mathcal{T}(S) \mid H(T)=H'(T)\ \forall H,H' \in \Gamma\}$ be characterized algebraically (e.g.\ via matroidal/stabilizer symmetries or hyperplane-cut tightness)?
+\end{question}
+
+\medskip
+\noindent\footnotesize\emph{Disclosure:} Conceptual connections were developed by an independent physics-trained reader while studying \cite{EGT,ATG}; generative AI assisted in organizing the dictionary, verifying theorem locators against the TeX sources, and drafting the English text. Dedicated to the public domain (CC0~1.0).
+
+\begin{thebibliography}{99}
+\bibitem{ATG} OpenAI, \emph{Arithmetic tensor geometry}, OpenAI Math Release preprint (\texttt{Arithmetic-tensor-geometry-December-11-2026}), Dec 2026.
+\bibitem{BJ25} J.~Borger and J.~Jun, \emph{Facets of module theory over semirings}, Adv.\ Math.\ \textbf{479} (2025), 110431.
+\bibitem{BT12} D.~Bryant and P.~F.~Tupper, \emph{Hyperconvexity and tight-span theory for diversities}, Adv.\ Math.\ \textbf{231} (2012), 3172--3198.
+\bibitem{CC21} A.~Connes and C.~Consani, \emph{Segal's Gamma rings and universal arithmetic}, Quart.\ J.\ Math.\ \textbf{72} (2021), 1--29.
+\bibitem{EGT} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, OpenAI Math Release preprint (\texttt{Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}), Nov 2026.
+\bibitem{Fri21} T.~Fritz, \emph{A generalization of Strassen's Positivstellensatz}, Comm.\ Algebra \textbf{49} (2021), 482--499.
+\bibitem{Fri23} T.~Fritz, \emph{Abstract Vergleichsstellens\"atze for preordered semifields and semirings~I}, SIAM J.\ Appl.\ Algebra Geom.\ \textbf{7} (2023), 469--509.
+\bibitem{Lor26} O.~Lorscheid, \emph{Two comparison theorems for semiring schemes}, preprint (2026).
+\bibitem{Str88} V.~Strassen, \emph{The asymptotic spectrum of tensors}, J.\ Reine Angew.\ Math.\ \textbf{384} (1988), 102--152.
+\bibitem{Vir01} O.~Viro, \emph{Dequantization of real algebraic geometry on logarithmic paper}, in \emph{European Congress of Mathematics (Barcelona, 2000), Vol.~I}, Progr.\ Math.\ \textbf{201}, Birkh\"auser (2001), 135--146.
+\bibitem{VZ26} P.~Vrana and J.~Zuiddam, \emph{The asymptotic spectrum of tensors is connected}, arXiv:2611.34664 (Nov 2026).
+\bibitem{WZ26} A.~Wigderson and J.~Zuiddam, \emph{Asymptotic spectra: theory, applications, and extensions}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{63} (2026), 199--331.
+\end{thebibliography}
+
+\end{document}
